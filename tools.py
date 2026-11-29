@@ -32,14 +32,19 @@ def get_valuation(brand, model, fuel_type, transmission_type, vehicle_age, km_dr
     return out
 
 
+PLACEHOLDER_NAMES = {"", "customer", "user", "unknown", "client", "seller", "n/a", "none"}
+
+
 def book_inspection(name, phone, city, slot, car_summary):
     digits = "".join(ch for ch in str(phone) if ch.isdigit())
     if len(digits) != 10:
         return {"error": "phone must have 10 digits"}
     try:
-        datetime.fromisoformat(slot)
+        when = datetime.fromisoformat(slot)
     except ValueError:
         return {"error": "slot must be ISO format, e.g. 2026-12-05T11:00"}
+    if when < datetime.now():
+        return {"error": "slot is in the past"}
     bid = "INS-" + uuid.uuid4().hex[:6].upper()
     with _db() as con:
         con.execute("INSERT INTO bookings VALUES (?,?,?,?,?,?,?)",
@@ -48,6 +53,8 @@ def book_inspection(name, phone, city, slot, car_summary):
 
 
 def update_crm(name, stage, notes=""):
+    if str(name).strip().lower() in PLACEHOLDER_NAMES:
+        return {"error": "need the user's real name; ask for it before updating the CRM"}
     if stage not in STAGES:
         return {"error": f"stage must be one of {STAGES}"}
     with _db() as con:
