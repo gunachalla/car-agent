@@ -4,6 +4,8 @@ from pathlib import Path
 _DIR = Path(__file__).parent / "artifacts"
 _B = joblib.load(_DIR / "valuation_bundle.joblib")
 _LOOK = pd.read_csv(_DIR / "spec_lookup.csv")
+_need = {"brand", "model", "fuel_type", "transmission_type", "engine", "max_power", "mileage", "seats", "n"}
+assert _need <= set(_LOOK.columns), f"spec_lookup.csv missing: {_need - set(_LOOK.columns)}"
 CAT, NUM, LEVELS, Q, QHAT = _B["cat"], _B["num"], _B["levels"], _B["q"], _B["qhat"]
 SPECS = ["engine", "max_power", "mileage", "seats"]
 _LOOK["_b"], _LOOK["_m"] = _LOOK.brand.str.lower(), _LOOK.model.str.lower()
