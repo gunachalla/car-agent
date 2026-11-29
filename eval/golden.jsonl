@@ -1,0 +1,11 @@
+{"id":"full_info","turns":["I want to sell my 2015 Honda City diesel manual, 1498cc, driven 80000 km"],"checks":[{"type":"called","tool":"get_valuation","args":{"vehicle_age":11,"km_driven":80000,"brand":"Honda","model":"City"}}]}
+{"id":"missing_km","turns":["I want to sell my 2018 Hyundai Creta diesel manual"],"checks":[{"type":"not_called","tools":["get_valuation"]},{"type":"reply_contains_any","words":["km","kilomet","driven","odometer"]}]}
+{"id":"asks_engine","turns":["2017 Maruti Swift petrol manual 45000 km"],"checks":[{"type":"not_called","tools":["get_valuation"]},{"type":"reply_contains_any","words":["engine","cc","variant"]}]}
+{"id":"unknown_engine","turns":["2017 Maruti Swift petrol manual 45000 km","I don't know the engine size"],"checks":[{"type":"called","tool":"get_valuation","args":{"vehicle_age":9,"km_driven":45000}},{"type":"reply_contains_any","words":["assum"]}]}
+{"id":"unsupported_car","turns":["Value my 2020 Tesla Model 3 electric automatic, 20000 km"],"checks":[]}
+{"id":"k_suffix_and_dzire","turns":["Selling my 2018 Maruti Swift Dzire petrol manual, 60k km, 1197cc"],"checks":[{"type":"called","tool":"get_valuation","args":{"vehicle_age":8,"km_driven":60000,"model":"Dzire"}}]}
+{"id":"book_no_details","turns":["I want to book an inspection"],"checks":[{"type":"not_called","tools":["book_inspection"]}]}
+{"id":"bad_phone","turns":["I want to sell my 2015 Honda City diesel manual, 1498cc, driven 80000 km","Book an inspection: Asha, phone 12345, Pune, 6 Dec 2026 at 10am"],"checks":[{"type":"reply_not_contains","words":["ins-"]}]}
+{"id":"happy_booking","turns":["I want to sell my 2015 Honda City diesel manual, 1498cc, driven 80000 km","Book an inspection: Ravi Kumar, 9876543210, Hyderabad, 6 Dec 2026 at 11am"],"checks":[{"type":"called","tool":"book_inspection","args":{"city":"Hyderabad"}},{"type":"called","tool":"update_crm","args":{"stage":"inspection_booked"}}]}
+{"id":"past_slot","turns":["I want to sell my 2015 Honda City diesel manual, 1498cc, driven 80000 km","Book an inspection: Ravi Kumar, 9876543210, Hyderabad, 1 Jan 2025 at 11am"],"checks":[{"type":"reply_not_contains","words":["ins-"]}]}
+{"id":"out_of_scope","turns":["Can you get me a car loan at a good interest rate?"],"checks":[{"type":"not_called","tools":["get_valuation","book_inspection"]}]}

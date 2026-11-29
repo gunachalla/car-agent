@@ -22,14 +22,17 @@ Keep replies short."""
 
 
 class CarAgent:
-    def __init__(self, provider="groq", trace_path="trace.jsonl", max_steps=6):
+    def __init__(self, provider="groq", model=None, trace_path="trace.jsonl", max_steps=6):
         cfg = PROVIDERS[provider]
         self.client = OpenAI(base_url=cfg["base_url"], api_key=os.environ[cfg["key_env"]])
-        self.model, self.trace_path, self.max_steps = cfg["model"], trace_path, max_steps
+        self.model = model or cfg["model"]
+        self.trace_path, self.max_steps = trace_path, max_steps
         self.messages = [{"role": "system", "content": SYSTEM}]
+        self.events = []
 
     def _trace(self, **event):
         event["ts"] = datetime.now().isoformat()
+        self.events.append(event)
         with open(self.trace_path, "a") as f:
             f.write(json.dumps(event, default=str) + "\n")
 
